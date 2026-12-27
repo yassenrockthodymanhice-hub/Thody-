@@ -1,0 +1,10 @@
+{
+  "name": "Remix Thody hunter",
+  "description": "Jogo de exploração geográfica em tempo real com coleta de relíquias ocultas, desafios táticos, confrontos PvP entre caçadores e progressão de níveis por raridade.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

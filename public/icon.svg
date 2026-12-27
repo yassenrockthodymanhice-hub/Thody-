@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#0f1b38" />
+      <stop offset="65%" stop-color="#080d1d" />
+      <stop offset="100%" stop-color="#060913" />
+    </radialGradient>
+    <linearGradient id="radarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#c084fc" />
+    </linearGradient>
+    <linearGradient id="northLeftGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.5" />
+    </linearGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Full-bleed rounded badge background -->
+  <rect width="512" height="512" rx="108" fill="url(#bgGrad)" />
+
+  <!-- Subtle outer tactical ring -->
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#1e293b" stroke-width="6" />
+  <circle cx="256" cy="256" r="160" fill="none" stroke="url(#ringGrad)" stroke-width="3.5" stroke-dasharray="14 10" stroke-opacity="0.85" />
+  <circle cx="256" cy="256" r="112" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.45" />
+  <circle cx="256" cy="256" r="68" fill="none" stroke="#818cf8" stroke-width="2" stroke-opacity="0.55" />
+
+  <!-- Tactical radar sweep sector -->
+  <path d="M 256 256 L 256 96 A 160 160 0 0 1 380 156 Z" fill="#38bdf8" fill-opacity="0.14" />
+
+  <!-- Crosshairs -->
+  <line x1="256" y1="54" x2="256" y2="458" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.35" />
+  <line x1="54" y1="256" x2="458" y2="256" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.35" />
+
+  <!-- Compass cardinal ticks -->
+  <polygon points="256,64 244,98 268,98" fill="#38bdf8" />
+  <polygon points="256,448 244,414 268,414" fill="#64748b" />
+  <polygon points="64,256 98,244 98,268" fill="#64748b" />
+  <polygon points="448,256 414,244 414,268" fill="#64748b" />
+
+  <!-- Hero Geo-Diamond Prism Needle -->
+  <g filter="url(#glow)">
+    <polygon points="256,104 328,256 256,216" fill="url(#radarGrad)" />
+    <polygon points="256,104 184,256 256,216" fill="url(#northLeftGrad)" />
+    <polygon points="256,408 328,256 256,296" fill="#475569" />
+    <polygon points="256,408 184,256 256,296" fill="#334155" />
+  </g>
+
+  <!-- Glowing Sensor Core -->
+  <circle cx="256" cy="256" r="24" fill="#060913" stroke="#38bdf8" stroke-width="5" />
+  <circle cx="256" cy="256" r="11" fill="#7dd3fc" filter="url(#glow)" />
+</svg>
